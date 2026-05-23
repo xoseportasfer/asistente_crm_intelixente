@@ -1,0 +1,79 @@
+{
+  "resumen_proceso": "El proceso de ventas comienza con la creación de un pedido por parte del equipo comercial. Si el importe del pedido supera los 10.000€, se activa una aprobación automática por parte del responsable de ventas. Posteriormente, se aplica un descuento dinámico en función del tipo de cliente y el pedido pasa a logística para su preparación y envío. Tras confirmarse el envío, se genera automáticamente la factura y se registra en el módulo de finanzas.",
+  "modulos_erp_involucrados": [
+    "Ventas",
+    "Compras",
+    "Finanzas"
+  ],
+  "configuracion_paso_a_paso": [
+    {
+      "paso": 1,
+      "descripcion": "Configurar el límite de aprobación automática en ventas",
+      "menu_erp": "/IMG/SAP_MENU/SD/SD_CONFIGURATION/SD_CONFIGURATION_PATH",
+      "parametros": [
+        "Limite de aprobación automática"
+      ]
+    },
+    {
+      "paso": 2,
+      "descripcion": "Configurar los descuentos dinámicos en ventas",
+      "menu_erp": "/IMG/SAP_MENU/SD/SD_CONFIGURATION/SD_DISCOUNT_PATH",
+      "parametros": [
+        "Tipo de cliente",
+        "Descuento por tipo de cliente"
+      ]
+    },
+    {
+      "paso": 3,
+      "descripcion": "Configurar la integración con el sistema logístico propio",
+      "menu_erp": "/IMG/SAP_MENU/SD/SD_CONFIGURATION/SD_LOGISTICA_INTEGRATION",
+      "parametros": [
+        "Parámetros de integración"
+      ]
+    },
+    {
+      "paso": 4,
+      "descripcion": "Configurar la generación automática de facturas en finanzas",
+      "menu_erp": "/IMG/SAP_MENU/FI/FI_CONFIGURATION/FI_INVOICE_PATH",
+      "parametros": [
+        "Parámetros de generación de facturas"
+      ]
+    }
+  ],
+  "parametros_clave": [
+    "Limite de aprobación automática",
+    "Tipo de cliente",
+    "Descuento por tipo de cliente",
+    "Parámetros de integración",
+    "Parámetros de generación de facturas"
+  ],
+  "tablas_afectadas": [
+    "tabla_ventas",
+    "tabla_clientes"
+  ],
+  "reglas_de_negocio": [
+    "Si el importe del pedido supera los 10.000€, se activa una aprobación automática por parte del responsable de ventas",
+    "Se aplica un descuento dinámico en función del tipo de cliente"
+  ],
+  "casos_de_uso_prueba": [
+    {
+      "caso": "Caso de prueba 1",
+      "entrada": "Pedido con importe superior a 10.000€ y cliente tipo A",
+      "resultado_esperado": "El pedido es aprobado automáticamente y se aplica un descuento del 5%"
+    },
+    {
+      "caso": "Caso de prueba 2",
+      "entrada": "Pedido con importe inferior a 10.000€ y cliente tipo B",
+      "resultado_esperado": "El pedido no requiere aprobación automática y no se aplica descuento"
+    }
+  ],
+  "riesgos_configuracion": [
+    "Riesgo de errores en la configuración del límite de aprobación automática",
+    "Riesgo de errores en la configuración de los descuentos dinámicos"
+  ],
+  "recomendaciones": [
+    "Verificar regularmente el funcionamiento del proceso de aprobación automática",
+    "Verificar regularmente el funcionamiento de la generación automática de facturas"
+  ],
+  "nivel_complejidad": "Medio"
+}
